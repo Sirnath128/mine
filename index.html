@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me? 💍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ring-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            position: relative;
+            min-height: 200px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: absolute;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            position: absolute;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #fed6e3 0%, #a8edea 100%);
+        }
+
+        .success-message {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success-message h2 {
+            color: #f5576c;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .hearts-burst {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        .video-container {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .video-container.show {
+            display: block;
+        }
+
+        .video-container video {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-message {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #764ba2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <div id="questionSection">
+            <div class="ring-icon">💍</div>
+            <h1>Will You Marry Me?</h1>
+            <div class="button-container">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <div class="hearts-burst">❤️ 💕 💖 💗 💝 ❤️</div>
+            <h2>Let's Get Married, My Love!</h2>
+            <p>You've just made me the happiest person in the world! From the moment I met you, I knew you were someone extraordinary, someone who would change my life forever. 🎉</p>
+            <p style="margin-top: 20px;">Every day with you has been a beautiful adventure, filled with laughter, love, and countless memories that I will cherish for the rest of my life. You are my best friend, my soulmate, and my everything.</p>
+            <p style="margin-top: 20px; font-style: italic;">I can't wait to spend the rest of my life with you, to build our dreams together, to face every challenge side by side, and to celebrate every joy as husband and wife. You are my forever, and I am so grateful that you said yes! 💑</p>
+            <div class="hearts-burst">💍 ✨ 🥰 ✨ 💍</div>
+            
+            <div id="videoContainer" class="video-container">
+                <p class="video-message">💝 Here's a special message for you... 💝</p>
+                
+                <!-- Background music -->
+                <audio id="backgroundMusic" loop>
+                    <source src="background_music.mp3" type="audio/mpeg">
+                </audio>
+                
+                <video id="valentineVideo" controls playsinline preload="metadata" muted style="background-color: #000;">
+                    <source src="valentine_video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <button id="playButton" style="margin-top: 15px; padding: 12px 30px; font-size: 18px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+                    ▶️ Play Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let attemptCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('questionSection');
+        const successMessage = document.getElementById('successMessage');
+        const buttonContainer = document.querySelector('.button-container');
+
+        // Initialize button positions
+        function initializeButtons() {
+            const containerRect = buttonContainer.getBoundingClientRect();
+            
+            // Position Yes button on the left
+            yesBtn.style.position = 'absolute';
+            yesBtn.style.left = '50px';
+            yesBtn.style.top = '0px';
+            
+            // Position No button on the right
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = (containerRect.width - 200) + 'px';
+            noBtn.style.top = '0px';
+        }
+
+        // Move button to random position
+        function moveButton(button) {
+            const containerRect = buttonContainer.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
+            
+            // Calculate available space
+            const maxLeft = containerRect.width - buttonRect.width;
+            const maxTop = containerRect.height - buttonRect.height;
+            
+            // Generate random position
+            const randomLeft = Math.random() * maxLeft;
+            const randomTop = Math.random() * maxTop;
+            
+            button.style.left = randomLeft + 'px';
+            button.style.top = randomTop + 'px';
+        }
+
+        function showSuccessMessage() {
+            questionSection.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+
+            // Show video after 15 seconds
+            setTimeout(function() {
+                const videoContainer = document.getElementById('videoContainer');
+                const video = document.getElementById('valentineVideo');
+                const playButton = document.getElementById('playButton');
+                const backgroundMusic = document.getElementById('backgroundMusic');
+                
+                // Show the video container
+                videoContainer.classList.add('show');
+                
+                // Scroll to video smoothly
+                setTimeout(function() {
+                    videoContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 500);
+                
+                // Add click handler to play button
+                playButton.addEventListener('click', function() {
+                    video.play();
+                    backgroundMusic.play(); // Start music when video plays
+                    playButton.style.display = 'none';
+                });
+                
+                // Also allow clicking on video itself
+                video.addEventListener('click', function() {
+                    if (video.paused) {
+                        video.play();
+                        backgroundMusic.play(); // Start music when video plays
+                        playButton.style.display = 'none';
+                    }
+                });
+                
+                // Sync music with video playback
+                video.addEventListener('play', function() {
+                    backgroundMusic.play();
+                });
+                
+                video.addEventListener('pause', function() {
+                    backgroundMusic.pause();
+                });
+                
+                video.addEventListener('ended', function() {
+                    // Keep music playing even after video ends
+                    // backgroundMusic.pause(); // Uncomment this if you want music to stop with video
+                });
+                
+                // Try to autoplay (will work if browser allows)
+                const playPromise = video.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(function() {
+                        // Playing successfully, hide the play button and start music
+                        playButton.style.display = 'none';
+                        backgroundMusic.play();
+                    }).catch(function(error) {
+                        // Autoplay blocked - button is visible for user to click
+                        console.log('Click the play button to watch the video');
+                    });
+                }
+            }, 15000); // 15 seconds = 15000 milliseconds
+        }
+
+        // Initialize on page load
+        setTimeout(initializeButtons, 100);
+
+        // Yes button hover - moves away
+        yesBtn.addEventListener('mouseenter', function(e) {
+            if (attemptCount < 5) {
+                attemptCount++;
+                
+                if (attemptCount >= 5) {
+                    showSuccessMessage();
+                } else {
+                    moveButton(yesBtn);
+                }
+            }
+        });
+
+        // Yes button click
+        yesBtn.addEventListener('click', function(e) {
+            if (attemptCount < 5) {
+                attemptCount++;
+                
+                if (attemptCount >= 5) {
+                    showSuccessMessage();
+                } else {
+                    moveButton(yesBtn);
+                }
+            }
+        });
+
+        // No button hover - moves away
+        noBtn.addEventListener('mouseenter', function(e) {
+            if (attemptCount < 5) {
+                attemptCount++;
+                
+                if (attemptCount >= 5) {
+                    showSuccessMessage();
+                } else {
+                    moveButton(noBtn);
+                }
+            }
+        });
+
+        // No button click
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (attemptCount < 5) {
+                attemptCount++;
+                
+                if (attemptCount >= 5) {
+                    showSuccessMessage();
+                } else {
+                    moveButton(noBtn);
+                }
+            }
+        });
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.fontSize = '30px';
+            confetti.textContent = ['❤️', '💕', '💖', '💗', '💝', '🎉', '✨'][Math.floor(Math.random() * 7)];
+            confetti.style.zIndex = '1000';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+            
+            let pos = -10;
+            let rotation = 0;
+            const interval = setInterval(() => {
+                pos += 5;
+                rotation += 10;
+                confetti.style.top = pos + 'px';
+                confetti.style.transform = `rotate(${rotation}deg)`;
+                
+                if (pos > window.innerHeight) {
+                    clearInterval(interval);
+                    confetti.remove();
+                }
+            }, 20);
+        }
+    </script>
+</body>
+</html>
