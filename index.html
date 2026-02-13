@@ -214,7 +214,7 @@
                 <p class="video-message">💝 Here's a special message for you... 💝</p>
                 
                 <!-- Background music -->
-                <audio id="backgroundMusic" loop>
+                <audio id="backgroundMusic" loop volume="0.7">
                     <source src="background_music.mp3" type="audio/mpeg">
                 </audio>
                 
@@ -223,8 +223,9 @@
                     Your browser does not support the video tag.
                 </video>
                 <button id="playButton" style="margin-top: 15px; padding: 12px 30px; font-size: 18px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
-                    ▶️ Play Video
+                    ▶️ Play Video & Music
                 </button>
+                <p id="musicStatus" style="margin-top: 10px; font-size: 14px; color: #666; display: none;">🎵 Playing: Apna Bana Le</p>
             </div>
         </div>
     </div>
@@ -283,6 +284,7 @@
                 const video = document.getElementById('valentineVideo');
                 const playButton = document.getElementById('playButton');
                 const backgroundMusic = document.getElementById('backgroundMusic');
+                const musicStatus = document.getElementById('musicStatus');
                 
                 // Show the video container
                 videoContainer.classList.add('show');
@@ -292,10 +294,29 @@
                     videoContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }, 500);
                 
+                // Check if music file loaded
+                backgroundMusic.addEventListener('error', function(e) {
+                    console.error('Music file failed to load. Make sure background_music.mp3 is uploaded!');
+                    musicStatus.textContent = '⚠️ Music file not found';
+                    musicStatus.style.color = '#f5576c';
+                    musicStatus.style.display = 'block';
+                });
+                
+                backgroundMusic.addEventListener('loadeddata', function() {
+                    console.log('Music loaded successfully!');
+                });
+                
                 // Add click handler to play button
                 playButton.addEventListener('click', function() {
                     video.play();
-                    backgroundMusic.play(); // Start music when video plays
+                    backgroundMusic.play().then(function() {
+                        musicStatus.style.display = 'block';
+                        console.log('Music playing!');
+                    }).catch(function(error) {
+                        console.error('Music play failed:', error);
+                        musicStatus.textContent = '🔇 Click video to unmute music';
+                        musicStatus.style.display = 'block';
+                    });
                     playButton.style.display = 'none';
                 });
                 
@@ -303,7 +324,11 @@
                 video.addEventListener('click', function() {
                     if (video.paused) {
                         video.play();
-                        backgroundMusic.play(); // Start music when video plays
+                        backgroundMusic.play().then(function() {
+                            musicStatus.style.display = 'block';
+                        }).catch(function(error) {
+                            console.error('Music play failed:', error);
+                        });
                         playButton.style.display = 'none';
                     }
                 });
@@ -311,6 +336,7 @@
                 // Sync music with video playback
                 video.addEventListener('play', function() {
                     backgroundMusic.play();
+                    musicStatus.style.display = 'block';
                 });
                 
                 video.addEventListener('pause', function() {
@@ -329,7 +355,11 @@
                     playPromise.then(function() {
                         // Playing successfully, hide the play button and start music
                         playButton.style.display = 'none';
-                        backgroundMusic.play();
+                        backgroundMusic.play().then(function() {
+                            musicStatus.style.display = 'block';
+                        }).catch(function(error) {
+                            console.log('Music autoplay blocked');
+                        });
                     }).catch(function(error) {
                         // Autoplay blocked - button is visible for user to click
                         console.log('Click the play button to watch the video');
